@@ -1,0 +1,2 @@
+# Hierarchical-Land-Use-Inference-via-State-Space-Modeling
+Developed **HELIOS**, an AI-powered land-use classification and coastal monitoring platform using MambaVision-T and satellite imagery. It classifies land-use patterns, detects geographical changes, monitors Kerala's coastline for erosion, marine debris and algal blooms, and provides interactive maps, analytics and environmental risk alerts.
