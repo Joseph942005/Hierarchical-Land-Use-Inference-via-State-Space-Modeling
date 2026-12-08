@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIOS ARMOR — Marine Intelligence</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/static/css/marine.css?v=3.2" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div><strong>HELIOS</strong><span>ARMOR</span></div>
+    </div>
+    <div class="brand-sub">Earth Observation &amp; Marine Coastal Defense</div>
+    <nav>
+      <a href="/index.html">⌂ <span>Home</span></a>
+      <a class="active" href="/marine.html">≋ <span>Marine Analysis</span></a>
+      <a href="/about.html">ℹ <span>About Platform</span></a>
+      <a href="/documents.html">📄 <span>Documents</span></a>
+      <a href="/docs" target="_blank">▤ <span>API Documentation</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="dot live"></span> Operational<br>
+      <small>FastAPI • Sentinel-2 • Open-Meteo</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">HELIOS ARMOR / MARINE OPERATIONS</div>
+        <h1>Marine Analysis</h1>
+        <p>Real-time ocean conditions, coastal risk analysis and satellite surveillance.</p>
+      </div>
+      <div class="location-box">
+        <label>Analysis location</label>
+        <select id="locationPreset" aria-label="Select coastal sector">
+          <option value="9.8020,76.2810">Chellanam Coastal Sector • Ernakulam</option>
+          <option value="9.3200,76.3800">Purakkad / Thottappally Spillway Coast • Alappuzha</option>
+          <option value="8.8800,76.6000">Tangasseri / Eravipuram Belt • Kollam</option>
+          <option value="8.4900,76.9400">Valiyathura / Shanghumugham • Thiruvananthapuram</option>
+          <option value="10.5300,76.0400">Chavakkad / Chetwai Sector • Thrissur</option>
+          <option value="10.7800,75.9200">Ponnani Harbor &amp; Spit • Malappuram</option>
+          <option value="11.1700,75.8000">Beypore Estuary &amp; South Beach • Kozhikode</option>
+          <option value="11.8100,75.4400">Muzhappilangad / Edakkad Coast • Kannur</option>
+          <option value="12.4000,75.0000">Bekal / Pallikkara Stretch • Kasaragod</option>
+          <option value="custom">Custom Coordinates...</option>
+        </select>
+        <div class="location-row" style="margin-top: 6px;">
+          <input id="lat" type="number" step="0.000001" value="9.802" aria-label="Latitude">
+          <input id="lon" type="number" step="0.000001" value="76.281" aria-label="Longitude">
+          <button id="refreshBtn">Search</button>
+        </div>
+        <div id="locationName">Chellanam Coastal Sector (Hotspot) • Ernakulam</div>
+      </div>
+    </header>
+
+    <nav class="module-tabs">
+      <button class="tab-btn active" id="tabSurveillance">≋ Marine Surveillance &amp; Telemetry</button>
+      <button class="tab-btn" id="tabRetreat">📐 Coastal Retreat &amp; Shoreline Change</button>
+    </nav>
+
+    <div id="surveillanceView">
+    <section class="status-strip">
+      <span class="dot live"></span><b>LIVE TELEMETRY</b>
+      <span id="lastUpdate">Waiting for data…</span>
+      <span class="source">Open-Meteo Marine API</span>
+      <span class="source">Sentinel-2 via Planetary Computer</span>
+      <button id="autoRefreshBtn" class="tiny-btn">Auto refresh: ON</button>
+    </section>
+
+    <section class="metric-grid">
+      <article class="metric"><div class="metric-icon red">🌡</div><div><span>Sea Surface Temperature</span><strong id="sst">—</strong><small id="sstDelta">Live value</small></div></article>
+      <article class="metric"><div class="metric-icon blue">≋</div><div><span>Wave Height</span><strong id="wave">—</strong><small>Significant wave height</small></div></article>
+      <article class="metric"><div class="metric-icon green">↗</div><div><span>Ocean Current</span><strong id="current">—</strong><small id="currentDir">Direction —</small></div></article>
+      <article class="metric"><div class="metric-icon purple">≋</div><div><span>Wind Speed (10 m)</span><strong id="wind">—</strong><small id="windDir">Direction —</small></div></article>
+      <article class="metric"><div class="metric-icon blue">≈</div><div><span>Sea Level (MSL)</span><strong id="seaLevel">—</strong><small>Relative to mean sea level</small></div></article>
+      <article class="metric"><div class="metric-icon amber">◔</div><div><span>Tidal Phase</span><strong id="tide">—</strong><small id="tideDetail">Live derived phase</small></div></article>
+      <article class="metric"><div class="metric-icon cyan">●</div><div><span>Water Quality</span><strong id="waterQuality">Awaiting analysis</strong><small id="chl">Chlorophyll-a —</small></div></article>
+      <article class="metric"><div class="metric-icon teal">♙</div><div><span>Marine Debris Risk</span><strong id="debrisRisk">Awaiting analysis</strong><small id="dsi">DSI —</small></div></article>
+    </section>
+
+    <section class="map-grid">
+      <article class="panel map-panel">
+        <div class="panel-head"><div><h2>Sea Surface Temperature</h2><span>Thermal context at selected coastal sector</span></div><select id="leftLayer"><option value="sst">Sea Surface Temperature</option><option value="area">Analysis Area</option></select></div>
+        <div id="sstMap" class="map"></div>
+        <div class="map-badge" id="sstBadge">LIVE • SST</div>
+      </article>
+      <article class="panel map-panel">
+        <div class="panel-head"><div><h2>Ocean Current &amp; Drift</h2><span>Surface transport direction and magnitude</span></div><select id="rightLayer"><option value="current">Ocean Current</option><option value="drift">Drift Projection</option></select></div>
+        <div id="currentMap" class="map"></div>
+        <div class="map-badge" id="currentBadge">LIVE • CURRENT</div>
+      </article>
+    </section>
+
+    <section class="analysis-grid">
+      <article class="panel risk-panel">
+        <div class="panel-head"><div><h2>Marine Debris Risk Prediction</h2><span>Sentinel-2 FDI + water mask + drift physics</span></div><button id="debrisBtn" class="primary">Run debris analysis</button></div>
+        <div class="risk-content">
+          <div class="risk-card" id="debrisCard"><div class="risk-ring" id="debrisRing">—</div><div><span class="risk-label">Current status</span><h3 id="debrisStatus">Not analysed</h3><p id="debrisNarrative">Run a satellite analysis for the selected coastal sector.</p></div></div>
+          <div class="factor-list">
+            <h3>Operational factors</h3>
+            <div><b>DSI</b><span id="factorDsi">—</span></div>
+            <div><b>Flagged area</b><span id="factorArea">—</span></div>
+            <div><b>Drift</b><span id="factorDrift">—</span></div>
+            <div><b>Landfall ETA</b><span id="factorEta">—</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel risk-panel">
+        <div class="panel-head"><div><h2>Water Quality &amp; HAB</h2><span>NDCI + chlorophyll-a + thermal/stagnation escalation</span></div><button id="habBtn" class="primary">Run HAB analysis</button></div>
+        <div class="risk-content">
+          <div class="risk-card" id="habCard"><div class="risk-ring" id="habRing">—</div><div><span class="risk-label">Bloom status</span><h3 id="habStatus">Not analysed</h3><p id="habNarrative">Run water-quality analysis for the selected coastal sector.</p></div></div>
+          <div class="factor-list">
+            <h3>Ecological indicators</h3>
+            <div><b>NDCI</b><span id="habNdci">—</span></div>
+            <div><b>Chlorophyll-a</b><span id="habChl">—</span></div>
+            <div><b>Aquaculture</b><span id="aquaculture">—</span></div>
+            <div><b>Public health</b><span id="health">—</span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel forecast-panel">
+        <div class="panel-head"><div><h2>Marine Forecast</h2><span>Live environment snapshot and operational context</span></div><span class="pill">5 min refresh</span></div>
+        <div class="forecast-chart" id="forecastChart"><div class="chart-grid"></div><svg viewBox="0 0 760 250" preserveAspectRatio="none"><polyline id="forecastLine" fill="none" stroke="#1684ef" stroke-width="4" points="20,170 90,155 160,165 230,120 300,135 370,105 440,118 510,90 580,108 650,78 735,95"/></svg><div class="chart-labels"><span>Now</span><span>+6h</span><span>+12h</span><span>+18h</span><span>+24h</span><span>+48h</span></div></div>
+        <div class="forecast-foot"><div><span>Current velocity</span><b id="forecastCurrent">—</b></div><div><span>Wave height</span><b id="forecastWave">—</b></div><div><span>Wind</span><b id="forecastWind">—</b></div><div><span>Tide</span><b id="forecastTide">—</b></div></div>
+      </article>
+
+      <article class="panel audit-panel">
+        <div class="panel-head"><div><h2>Operator Audit Ledger</h2><span>Human-in-the-loop alert verification</span></div><button id="historyBtn" class="tiny-btn">Refresh</button></div>
+        <div class="audit-list" id="auditList"><div class="empty">No audit records loaded.</div></div>
+      </article>
+    </section>
+    </div>
+
+    <!-- COASTAL RETREAT MODULE VIEW -->
+    <section id="retreatView" class="retreat-module" style="display: none;">
+      <!-- Statewide Headline Card -->
+      <div class="retreat-headline-card">
+        <div class="headline-badge">KERALA COASTAL OBSERVATORY • SENTINEL-2 L2A HIGH RESOLUTION</div>
+        <div class="headline-main">
+          <div class="headline-stat">
+            <span class="stat-label">TOTAL LAND → SEA CONVERTED</span>
+            <strong class="stat-value" id="statewideAreaLost">—</strong>
+            <small class="stat-sub">Derived from real NDWI spatial mask difference</small>
+          </div>
+          <div class="headline-stat">
+            <span class="stat-label">STATEWIDE RETREAT RATE</span>
+            <strong class="stat-value" id="statewideRetreatRate">—</strong>
+            <small class="stat-sub">Length-weighted: Σ(retreat × length) / Σ(length)</small>
+          </div>
+          <div class="headline-stat">
+            <span class="stat-label">VALID DISTRICT COMPARISONS</span>
+            <strong class="stat-value" id="statewideCoverage">—</strong>
+            <small class="stat-sub" id="statewideExclusionNotes">No estimated or synthetic fallback</small>
+          </div>
+          <div class="headline-stat">
+            <span class="stat-label">TIDAL INFLUENCE FLAGS</span>
+            <strong class="stat-value" id="statewideTideFlags">—</strong>
+            <small class="stat-sub">Verified against Open-Meteo MSL</small>
+          </div>
+        </div>
+        <div class="headline-foot">
+          <span>Analysis Month: <b>January (Consecutive Year-over-Year)</b></span>
+          <span>Comparison Cycle: <b id="retreatComparisonYears">2026 vs 2025</b></span>
+          <button id="refreshRetreatBtn" class="tiny-btn">↺ Refresh Analysis</button>
+        </div>
+      </div>
+
+      <!-- Two Column Grid: Ranked Table + Map & Detail Card -->
+      <div class="retreat-grid">
+        <!-- Left: Ranked District Table -->
+        <article class="panel table-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Ranked Coastal District Breakdown</h2>
+              <span>Sorted by documented shoreline retreat impact (Valid comparisons only)</span>
+            </div>
+            <span class="pill" id="districtCountBadge">9 Districts</span>
+          </div>
+          <div class="table-wrap">
+            <table class="retreat-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>District</th>
+                  <th>Years</th>
+                  <th>Retreat (m)</th>
+                  <th>Area Lost (km²)</th>
+                  <th>Tide</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="retreatTableBody">
+                <tr><td colspan="7" class="loading-row" style="text-align: center; padding: 30px; color: #64748b;">Loading Sentinel-2 coastal observations across Kerala…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Right: Dual-Shoreline Map + District Detail Card -->
+        <div class="retreat-right-col">
+          <article class="panel retreat-map-panel">
+            <div class="panel-head">
+              <div>
+                <h2 id="retreatMapTitle">Shoreline Geometry Comparison</h2>
+                <span id="retreatMapSubtitle">Select a district to view older vs newer shoreline vectors</span>
+              </div>
+              <div class="map-action-btns">
+                <select id="retreatDistrictSelect" class="retreat-district-select" aria-label="Select coastal district">
+                  <option value="Kasaragod">Kasaragod (Bekal)</option>
+                  <option value="Kannur">Kannur (Muzhappilangad)</option>
+                  <option value="Kozhikode">Kozhikode (Beypore)</option>
+                  <option value="Malappuram">Malappuram (Ponnani)</option>
+                  <option value="Thrissur">Thrissur (Chavakkad)</option>
+                  <option value="Ernakulam">Ernakulam (Chellanam)</option>
+                  <option value="Alappuzha">Alappuzha (Purakkad)</option>
+                  <option value="Kollam">Kollam (Tangasseri)</option>
+                  <option value="Thiruvananthapuram">Thiruvananthapuram (Valiyathura)</option>
+                </select>
+                <button id="blinkCompareBtn" class="blink-btn" type="button" title="Alternate 2025 and 2026 to see dynamic displacement">⚡ Blink / Compare</button>
+              </div>
+            </div>
+            <div class="map-controls-strip">
+              <div class="map-legend">
+                <button class="toggle-pill active" id="toggleOlder" type="button"><span class="legend-color older"></span> <span id="legendOlderYear">2025 Baseline (Blue)</span></button>
+                <button class="toggle-pill active" id="toggleNewer" type="button"><span class="legend-color newer"></span> <span id="legendNewerYear">2026 Shoreline (Dashed Red)</span></button>
+                <button class="toggle-pill active" id="toggleLoss" type="button"><span class="legend-color loss"></span> <span>Land Loss Zone</span></button>
+                <span class="legend-item" style="margin-left: 6px;"><span class="legend-color bbox"></span> <small>Window</small></span>
+              </div>
+            </div>
+            <div id="retreatMap" class="map retreat-map-canvas"></div>
+            <div class="map-badge" id="retreatMapBadge">SENTINEL-2 L2A DUAL-VECTOR</div>
+          </article>
+
+          <!-- 5-Year Historical Timeline Explorer -->
+          <article class="panel timeline-panel" id="timelinePanel">
+            <div class="panel-head">
+              <div>
+                <h2 id="timelineTitle">5-Year Historical Timeline Explorer</h2>
+                <span id="timelineSubtitle">Past 5 years land-to-sea conversion & retreat progression</span>
+              </div>
+              <div class="timeline-cum-badge" id="timelineCumBadge">
+                <span>5-Yr Cumulative:</span> <strong id="timelineCumLoss">— km²</strong>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-selector-bar">
+                <label>Select Historical Period:</label>
+                <div class="timeline-tabs" id="timelinePeriodTabs">
+                  <button class="t-pill active" data-period="2025-2026" type="button">2025 → 2026</button>
+                  <button class="t-pill" data-period="2024-2025" type="button">2024 → 2025</button>
+                  <button class="t-pill" data-period="2023-2024" type="button">2023 → 2024</button>
+                  <button class="t-pill" data-period="2022-2023" type="button">2022 → 2023</button>
+                  <button class="t-pill total" data-period="5year-cum" type="button">★ 5-Year Total</button>
+                </div>
+              </div>
+
+              <!-- Period Stat Grid -->
+              <div class="timeline-metrics">
+                <div class="tm-item">
+                  <small>Period Land Lost</small>
+                  <strong id="tmPeriodLoss">—</strong>
+                </div>
+                <div class="tm-item">
+                  <small>Geodesic Retreat</small>
+                  <strong id="tmPeriodRetreat">—</strong>
+                </div>
+                <div class="tm-item">
+                  <small>Coastline Length</small>
+                  <strong id="tmPeriodLength">—</strong>
+                </div>
+                <div class="tm-item">
+                  <small>Tidal Stage</small>
+                  <strong id="tmPeriodTide">—</strong>
+                </div>
+              </div>
+
+              <!-- Visual Loss Progression Bars -->
+              <div class="timeline-chart-wrap">
+                <div class="timeline-chart-title">Annual Land Loss Progression (km²)</div>
+                <div class="timeline-bars" id="timelineBarsContainer">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- District Detail View -->
+          <article class="panel detail-panel" id="districtDetailCard">
+            <div class="panel-head">
+              <div>
+                <h2 id="detailDistrictName">District Detail</h2>
+                <span id="detailReferenceArea">Select a district from the ranked table</span>
+              </div>
+              <span class="badge" id="detailStatusBadge">—</span>
+            </div>
+            <div class="detail-body">
+              <div class="detail-grid">
+                <div class="detail-item">
+                  <label>Older Year Scene</label>
+                  <strong id="detailOlderSceneId">—</strong>
+                  <small id="detailOlderMeta">Cloud: — | Acq: —</small>
+                </div>
+                <div class="detail-item">
+                  <label>Newer Year Scene</label>
+                  <strong id="detailNewerSceneId">—</strong>
+                  <small id="detailNewerMeta">Cloud: — | Acq: —</small>
+                </div>
+                <div class="detail-item">
+                  <label>Shoreline Retreat</label>
+                  <strong class="stat-highlight" id="detailRetreatVal">—</strong>
+                  <small>Geodesic distance (Haversine)</small>
+                </div>
+                <div class="detail-item">
+                  <label>Area Lost to Sea</label>
+                  <strong class="stat-highlight" id="detailAreaVal">—</strong>
+                  <small>Spatial land-to-water conversion</small>
+                </div>
+                <div class="detail-item">
+                  <label>Tidal Stage Validation</label>
+                  <strong id="detailTideState">—</strong>
+                  <small id="detailTideWarning">—</small>
+                </div>
+                <div class="detail-item">
+                  <label>Coastal Stretch Rationale</label>
+                  <p id="detailRationale" class="detail-rationale-text">—</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>HELIOS ARMOR v2.0.0 • Marine Intelligence • Data-driven monitoring • <span id="apiState">API checking…</span></footer>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/static/js/marine.js?v=3.2"></script>
+</body>
+</html>

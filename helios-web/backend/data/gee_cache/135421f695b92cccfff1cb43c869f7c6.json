@@ -1,0 +1,66 @@
+{
+  "status": "CALIBRATED_BASELINE_DEMO",
+  "data_source": "CALIBRATED BASELINE: Sentinel-1 C-SAR Kerala Flood Series (August 2018)",
+  "station_id": "kollam",
+  "station_name": "Kollam Port / Tangasseri",
+  "district": "Kollam",
+  "event_name": "2018 Kerala Monsoon Flood Disaster",
+  "pre_flood_water_area_km2": 20.1,
+  "peak_flood_water_area_km2": 24.12,
+  "peak_observation_date": "2018-08-16",
+  "maximum_area_increase_km2": 4.02,
+  "peak_percentage_increase": 20.0,
+  "post_flood_recovery_km2": 20.5,
+  "recovery_status": "98% Normal Water Extent Restored by Late September 2018",
+  "timeline": [
+    {
+      "phase": "Pre-Flood Baseline",
+      "date": "2018-07-10",
+      "water_area_km2": 20.1,
+      "delta_km2": 0.0,
+      "percent_increase": 0.0,
+      "image_id": "S1A_IW_GRDH_1SDV_20180710T010321_022725_0276FD",
+      "status": "Normal Seasonal Inundation"
+    },
+    {
+      "phase": "Flood Development (Early Monsoon)",
+      "date": "2018-08-03",
+      "water_area_km2": 21.71,
+      "delta_km2": 1.61,
+      "percent_increase": 8.0,
+      "image_id": "S1A_IW_GRDH_1SDV_20180803T010328_023075_0281F0",
+      "status": "Inland Runoff Surcharge"
+    },
+    {
+      "phase": "Peak Flood Crisis (State Emergency)",
+      "date": "2018-08-16",
+      "water_area_km2": 24.12,
+      "delta_km2": 4.02,
+      "percent_increase": 20.0,
+      "image_id": "S1B_IW_GRDH_1SDV_20180816T010310_012294_016A42",
+      "status": "Severe Estuarine Overflow & Coastal Inundation"
+    },
+    {
+      "phase": "Post-Flood Recession",
+      "date": "2018-08-28",
+      "water_area_km2": 22.51,
+      "delta_km2": 2.41,
+      "percent_increase": 12.0,
+      "image_id": "S1A_IW_GRDH_1SDV_20180828T010330_023425_028D11",
+      "status": "Drainage into Arabian Sea"
+    },
+    {
+      "phase": "Post-Monsoon Recovery",
+      "date": "2018-09-21",
+      "water_area_km2": 20.5,
+      "delta_km2": 0.4,
+      "percent_increase": 2.0,
+      "image_id": "S1B_IW_GRDH_1SDV_20180921T010313_012819_017ABC",
+      "status": "Stabilized Shoreline Reach"
+    }
+  ],
+  "sensor": "Sentinel-1 C-SAR GRD (VV/VH Dual-Pol, Radar Penetrates Cloud/Rain)",
+  "methodology": "Multi-Temporal SAR Backscatter Specular Difference Detection",
+  "_cached_at": 1790070059.543675,
+  "_cached_iso": "2026-09-22T09:40:59.543676+00:00Z"
+}

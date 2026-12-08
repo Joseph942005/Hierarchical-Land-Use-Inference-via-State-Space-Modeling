@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Documents &amp; API — HELIOS ARMOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    .docs-container {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 36px;
+      background: rgba(13, 27, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .docs-container h1 { font-size: 28px; margin-top: 0; color: var(--text-hi); }
+    .docs-container p { color: var(--text-mid); line-height: 1.7; font-size: 15px; }
+    .doc-list { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+    .doc-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .doc-item:hover { background: var(--bg-3); border-color: var(--blue); }
+    .doc-info h3 { margin: 0 0 4px 0; font-size: 16px; color: var(--text-hi); }
+    .doc-info span { font-size: 12px; color: var(--text-lo); }
+    .doc-btn {
+      padding: 8px 16px; border-radius: 6px; background: var(--blue); color: #fff;
+      font-size: 13px; font-weight: 600; text-decoration: none;
+    }
+  </style>
+</head>
+<body class="home-body">
+  <div class="home" style="background-attachment: scroll;">
+    <header class="home-top">
+      <div class="brand">
+        <img class="globe-logo" src="/static/images/globe_logo.jpg" alt="Helios Armor Globe">
+        <div class="brand-text">
+          <h1>HELIOS ARMOR</h1>
+          <p>Earth Observation &amp; Environmental Intelligence</p>
+        </div>
+      </div>
+      <nav class="home-nav">
+        <a href="/index.html" class="nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="/about.html" class="nav-link">
+          <span>About</span>
+        </a>
+        <a href="/documents.html" class="nav-link active">
+          <span>Documents</span>
+          <div class="active-indicator"></div>
+        </a>
+        <a href="#profile" class="profile-btn" aria-label="User profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      </nav>
+    </header>
+
+    <main style="flex: 1; padding: 20px;">
+      <div class="docs-container">
+        <h1>Technical Documentation &amp; Research</h1>
+        <p>Access platform architecture documentation, satellite processing workflows, and ML model whitepapers.</p>
+
+        <div class="doc-list">
+          <div class="doc-item">
+            <div class="doc-info">
+              <h3>FastAPI REST Engine Specification &amp; Swagger Docs</h3>
+              <span>Interactive OpenAPI endpoints, schema definitions, and model inference APIs</span>
+            </div>
+            <a href="/docs" target="_blank" class="doc-btn">Open Swagger UI →</a>
+          </div>
+          <div class="doc-item">
+            <div class="doc-info">
+              <h3>Copernicus Sentinel Data Pipeline &amp; Ingestion</h3>
+              <span>SAR backscatter calibration (IW GRDH) and optical MSI (L2A bottom-of-atmosphere) workflows</span>
+            </div>
+            <a href="#sentinel" class="doc-btn">Read Specs</a>
+          </div>
+          <div class="doc-item">
+            <div class="doc-info">
+              <h3>Sentinel-2 Floating Debris Remote Sensing &amp; FDI Engine</h3>
+              <span>Multispectral MSI band mathematics (B04, B06, B08, B11), SCL water masking, and hydrodynamic drift modeling</span>
+            </div>
+            <a href="/marine.html" class="doc-btn">View Debris Engine</a>
+          </div>
+          <div class="doc-item">
+            <div class="doc-info">
+              <h3>Harmful Algal Bloom &amp; NDCI Water Quality Assessment</h3>
+              <span>Normalized Difference Chlorophyll Index (NDCI), Chlorophyll-a dynamics, and thermal escalation alerts</span>
+            </div>
+            <a href="/marine.html" class="doc-btn">View HAB Engine</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="home-foot">
+      <div class="foot-section foot-left">
+        <div class="foot-icon-box">
+          <svg class="foot-icon pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div class="foot-text-group">
+          <div class="foot-primary">Kerala, India</div>
+          <div class="foot-secondary">Satellite Data &nbsp;•&nbsp; AI Models &nbsp;•&nbsp; Real-time Monitoring</div>
+        </div>
+      </div>
+
+      <div class="foot-section foot-center">
+        <span class="center-line"></span>
+        <span class="center-tag">A SUSTAINABLE TOMORROW</span>
+        <span class="center-line"></span>
+      </div>
+
+      <div class="foot-section foot-right">
+        <div class="foot-icon-box">
+          <svg class="foot-icon sat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 7l-6 6"></path>
+            <path d="M17 11l-6 6"></path>
+            <path d="M15 9l-4 4"></path>
+            <rect x="2" y="14" width="4" height="4" rx="1"></rect>
+            <rect x="18" y="6" width="4" height="4" rx="1"></rect>
+            <rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)"></rect>
+          </svg>
+        </div>
+        <div class="foot-text-group">
+          <div class="foot-label">Powered by</div>
+          <div class="foot-primary">Sentinel-1 &nbsp;|&nbsp; Sentinel-2 &nbsp;|&nbsp; AI/ML</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

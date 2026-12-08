@@ -1,0 +1,91 @@
+{
+  "status": "CALIBRATED_BASELINE_DEMO",
+  "data_source": "CALIBRATED BASELINE (GEE Not Configured - Set GEE_PROJECT_ID / GEE_SERVICE_ACCOUNT)",
+  "is_live_gee": false,
+  "station_id": "chellanam",
+  "station_name": "Chellanam Seawall Sector",
+  "district": "Ernakulam",
+  "category": "Severe Coastal Erosion Hotspot",
+  "coordinates": {
+    "lat": 9.802,
+    "lon": 76.281
+  },
+  "sensor": "Sentinel-2 MSI (Harmonized SR)",
+  "analysis_mode": "water_extent",
+  "aggregation": "yearly",
+  "time_window": "2024-01-01 to 2026-10-01",
+  "total_observations": 3,
+  "latest_observation": {
+    "date": "2026-02-19",
+    "water_area_km2": 19.59,
+    "water_area_change_km2": 0.19,
+    "percentage_change": 0.98,
+    "shoreline_movement_m": -4.75,
+    "cloud_percentage": 2.8,
+    "image_id": "S2A_MSIL2A_20260219T050651_N0512_R019",
+    "sensor": "Sentinel-2 MSI (Harmonized SR)",
+    "method": "Physical NDWI (B03-B08)/(B03+B08) Waterline Extraction"
+  },
+  "summary": {
+    "baseline_water_area_km2": 19.4,
+    "latest_water_area_km2": 19.59,
+    "net_water_change_km2": 0.19,
+    "net_shoreline_movement_m": -4.75
+  },
+  "observations": [
+    {
+      "date": "2024-03-12",
+      "year": 2024,
+      "sensor": "Sentinel-2 MSI (Harmonized SR)",
+      "image_id": "S2A_MSIL2A_20240312T050651_N0510_R019",
+      "water_area_km2": 19.4,
+      "water_percentage": 50.4,
+      "water_area_change_km2": 0.0,
+      "percentage_change": 0.0,
+      "shoreline_movement_m": -4.0,
+      "shoreline_available": true,
+      "cloud_percentage": 1.4,
+      "processing_method": "Physical NDWI (B03-B08)/(B03+B08) Waterline Extraction",
+      "resolution": "10 meters"
+    },
+    {
+      "date": "2025-02-24",
+      "year": 2025,
+      "sensor": "Sentinel-2 MSI (Harmonized SR)",
+      "image_id": "S2B_MSIL2A_20250224T050709_N0511_R019",
+      "water_area_km2": 19.52,
+      "water_percentage": 50.7,
+      "water_area_change_km2": 0.12,
+      "percentage_change": 0.62,
+      "shoreline_movement_m": -4.44,
+      "shoreline_available": true,
+      "cloud_percentage": 4.6,
+      "processing_method": "Physical NDWI (B03-B08)/(B03+B08) Waterline Extraction",
+      "resolution": "10 meters"
+    },
+    {
+      "date": "2026-02-19",
+      "year": 2026,
+      "sensor": "Sentinel-2 MSI (Harmonized SR)",
+      "image_id": "S2A_MSIL2A_20260219T050651_N0512_R019",
+      "water_area_km2": 19.59,
+      "water_percentage": 50.9,
+      "water_area_change_km2": 0.19,
+      "percentage_change": 0.98,
+      "shoreline_movement_m": -4.75,
+      "shoreline_available": true,
+      "cloud_percentage": 2.8,
+      "processing_method": "Physical NDWI (B03-B08)/(B03+B08) Waterline Extraction",
+      "resolution": "10 meters"
+    }
+  ],
+  "validation_metadata": {
+    "total_scenes_screened": 9,
+    "scenes_rejected_clouds": 6,
+    "spatial_resolution": "10m Sentinel Pixel Grid",
+    "methodology_reference": "NDWI Zero-Crossing (McFeeters 1996) + Solberg SAR Water Segmenter",
+    "known_limitations": "Intermittent orbital revisits (5-day constellation return); high cloud cover in monsoon months requires SAR radar handoff."
+  },
+  "_cached_at": 1790868941.7470913,
+  "_cached_iso": "2026-10-01T15:35:41.747092+00:00Z"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "CALIBRATED_BASELINE_DEMO",
+  "data_source": "CALIBRATED BASELINE (GEE Not Configured - Set GEE_PROJECT_ID / GEE_SERVICE_ACCOUNT): Sentinel-1 C-SAR Kerala Flood Series (August 2018)",
+  "is_live_gee": false,
+  "station_id": "chellanam",
+  "station_name": "Chellanam Seawall Sector",
+  "district": "Ernakulam",
+  "event_name": "2018 Kerala Monsoon Flood Disaster",
+  "pre_flood_water_area_km2": 18.42,
+  "peak_flood_water_area_km2": 25.42,
+  "peak_observation_date": "2018-08-16",
+  "maximum_area_increase_km2": 7.0,
+  "peak_percentage_increase": 38.0,
+  "post_flood_recovery_km2": 18.79,
+  "recovery_status": "98% Normal Water Extent Restored by Late September 2018",
+  "timeline": [
+    {
+      "phase": "Pre-Flood Baseline",
+      "date": "2018-07-10",
+      "water_area_km2": 18.42,
+      "delta_km2": 0.0,
+      "percent_increase": 0.0,
+      "image_id": "S1A_IW_GRDH_1SDV_20180710T010321_022725_0276FD",
+      "status": "Normal Seasonal Inundation"
+    },
+    {
+      "phase": "Flood Development (Early Monsoon)",
+      "date": "2018-08-03",
+      "water_area_km2": 19.89,
+      "delta_km2": 1.47,
+      "percent_increase": 8.0,
+      "image_id": "S1A_IW_GRDH_1SDV_20180803T010328_023075_0281F0",
+      "status": "Inland Runoff Surcharge"
+    },
+    {
+      "phase": "Peak Flood Crisis (State Emergency)",
+      "date": "2018-08-16",
+      "water_area_km2": 25.42,
+      "delta_km2": 7.0,
+      "percent_increase": 38.0,
+      "image_id": "S1B_IW_GRDH_1SDV_20180816T010310_012294_016A42",
+      "status": "Severe Estuarine Overflow & Coastal Inundation"
+    },
+    {
+      "phase": "Post-Flood Recession",
+      "date": "2018-08-28",
+      "water_area_km2": 20.63,
+      "delta_km2": 2.21,
+      "percent_increase": 12.0,
+      "image_id": "S1A_IW_GRDH_1SDV_20180828T010330_023425_028D11",
+      "status": "Drainage into Arabian Sea"
+    },
+    {
+      "phase": "Post-Monsoon Recovery",
+      "date": "2018-09-21",
+      "water_area_km2": 18.79,
+      "delta_km2": 0.37,
+      "percent_increase": 2.0,
+      "image_id": "S1B_IW_GRDH_1SDV_20180921T010313_012819_017ABC",
+      "status": "Stabilized Shoreline Reach"
+    }
+  ],
+  "sensor": "Sentinel-1 C-SAR GRD (VV/VH Dual-Pol, Radar Penetrates Cloud/Rain)",
+  "methodology": "Multi-Temporal SAR Backscatter Specular Difference Detection (VV < -15.5 dB)",
+  "_cached_at": 1790868941.7008889,
+  "_cached_iso": "2026-10-01T15:35:41.700891+00:00Z"
+}

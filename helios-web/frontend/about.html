@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About — HELIOS ARMOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    .info-container {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 36px;
+      background: rgba(13, 27, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .info-container h1 { font-size: 28px; margin-top: 0; color: var(--text-hi); }
+    .info-container p { color: var(--text-mid); line-height: 1.7; font-size: 15px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 28px; }
+    .feature-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .feature-card h3 { margin-top: 0; color: var(--text-hi); font-size: 16px; }
+    .feature-card p { margin-bottom: 0; font-size: 13.5px; }
+  </style>
+</head>
+<body class="home-body">
+  <div class="home" style="background-attachment: scroll;">
+    <header class="home-top">
+      <div class="brand">
+        <img class="globe-logo" src="/static/images/globe_logo.jpg" alt="Helios Armor Globe">
+        <div class="brand-text">
+          <h1>HELIOS ARMOR</h1>
+          <p>Earth Observation &amp; Environmental Intelligence</p>
+        </div>
+      </div>
+      <nav class="home-nav">
+        <a href="/index.html" class="nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="/about.html" class="nav-link active">
+          <span>About</span>
+          <div class="active-indicator"></div>
+        </a>
+        <a href="/documents.html" class="nav-link">
+          <span>Documents</span>
+        </a>
+        <a href="#profile" class="profile-btn" aria-label="User profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      </nav>
+    </header>
+
+    <main style="flex: 1; padding: 20px;">
+      <div class="info-container">
+        <h1>About HELIOS ARMOR</h1>
+        <p>HELIOS ARMOR is a premier Earth Observation &amp; Environmental Intelligence platform engineered for continuous situational awareness, ecological protection, and high-resolution spatial analytics.</p>
+        <p>Harnessing synthetic aperture radar (SAR) from Sentinel-1 and multispectral optical imagery from Sentinel-2, combined with state-of-the-art Deep Learning models, HELIOS ARMOR delivers mission-critical insights across maritime and terrestrial ecosystems.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>🛰️ Satellite Intelligence</h3>
+            <p>Automated ingestion and preprocessing of Copernicus Sentinel-2 multispectral MSI surface reflectance bands (B04, B06, B08, B11).</p>
+          </div>
+          <div class="feature-card">
+            <h3>🚯 Floating Debris Monitoring</h3>
+            <p>High-precision Floating Debris Index (FDI) remote sensing coupled with hydrodynamic Ekman windage and coastal drift physics.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🦠 HAB &amp; Water Quality</h3>
+            <p>Normalized Difference Chlorophyll Index (NDCI), empirical Chlorophyll-a dynamics, and thermal escalation risk analysis.</p>
+          </div>
+          <div class="feature-card">
+            <h3>📋 Operational Review Audit</h3>
+            <p>SQLite persisted analytical ledger with operator-in-the-loop review queue (Approve / Dismiss for Critical alerts).</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="home-foot">
+      <div class="foot-section foot-left">
+        <div class="foot-icon-box">
+          <svg class="foot-icon pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div class="foot-text-group">
+          <div class="foot-primary">Kerala, India</div>
+          <div class="foot-secondary">Satellite Data &nbsp;•&nbsp; AI Models &nbsp;•&nbsp; Real-time Monitoring</div>
+        </div>
+      </div>
+
+      <div class="foot-section foot-center">
+        <span class="center-line"></span>
+        <span class="center-tag">A SUSTAINABLE TOMORROW</span>
+        <span class="center-line"></span>
+      </div>
+
+      <div class="foot-section foot-right">
+        <div class="foot-icon-box">
+          <svg class="foot-icon sat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 7l-6 6"></path>
+            <path d="M17 11l-6 6"></path>
+            <path d="M15 9l-4 4"></path>
+            <rect x="2" y="14" width="4" height="4" rx="1"></rect>
+            <rect x="18" y="6" width="4" height="4" rx="1"></rect>
+            <rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)"></rect>
+          </svg>
+        </div>
+        <div class="foot-text-group">
+          <div class="foot-label">Powered by</div>
+          <div class="foot-primary">Sentinel-1 &nbsp;|&nbsp; Sentinel-2 &nbsp;|&nbsp; AI/ML</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
